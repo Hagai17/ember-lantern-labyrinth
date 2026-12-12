@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Lantern Labyrinth — a maze of shards, keys and Wardens</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0a0d08; }
+  body { display: grid; place-items: center; }
+  #game {
+    display: block;
+    width: min(100vw, calc(100vh * 1280 / 480));
+    height: auto;
+    aspect-ratio: 1280 / 480;
+    touch-action: none;
+    cursor: pointer;
+  }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Ember Lantern Labyrinth: explore a foggy maze by lantern light, gather five Sun Shards in each of three depths, open brass-locked vaults, dodge the Wardens, and escape through the exit gate. Move with WASD or arrow keys, dash with Shift, or click a corridor to pathfind."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
